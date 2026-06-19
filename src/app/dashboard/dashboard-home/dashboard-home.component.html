@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">
+        <img src="dailyexpense-logo.png" alt="DailyExpense" width="470" height="70" >
+      
+      </a> -->
+    <!-- Static Brand Container (No routing or navigation attributes) -->
+    <!-- Left-Pinned Static Logo Area -->
+    <div class="sidebar-header">
+      <img
+        src="assets/dailyexpense-logo.png"
+        alt="DailyExpense"
+        class="sidebar-logo"
+      />fgfdgfdgfd
+    </div>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="{{Route_Constants.DASHBOARD}}" (click)="pageNavigate(Route_Constants.DASHBOARD)">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="pageNavigate(Route_Constants.REPORT)" style="cursor:pointer">Reports</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="pageNavigate(Route_Constants.CATEGORY)" style="cursor:pointer">Categories</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="pageNavigate(Route_Constants.EXPENSE)" style="cursor:pointer">Expenses</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a class="nav-link" (click)="pageNavigate(Route_Constants.SETTING)">Settings</a>
+        </li> -->
+      </ul>
+      <!-- Right-aligned welcome text -->
+      <span class="navbar-text ms-auto"> Welcome, Ratna Jyothi </span>
+      <span class="navbar-text ms-auto" (click)="logout()" style="cursor:pointer"> Logout </span>
+    </div>
+  </div>
+</nav>
+
+<!-- Left Sidebar + Main Content -->
+<div class="container-fluid">
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <nav class="col-md-2 d-none d-md-block bg-light sidebar vh-100">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="{{Route_Constants.DASHBOARD}}" (click)="pageNavigate(Route_Constants.DASHBOARD)">🏠 Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="pageNavigate(Route_Constants.EXPENSE)" style="cursor:pointer">💸 Expenses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="pageNavigate(Route_Constants.INCOME)" style="cursor:pointer">💰 Income</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="pageNavigate(Route_Constants.BUDGET)" style="cursor:pointer">🎯 Budget</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="pageNavigate(Route_Constants.REPORT)" style="cursor:pointer">📊 Reports</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 2. Main Content Column Fix (Takes remaining 10 units out of 12) -->
+    <main class="w-100">
+      <!-- Your routed content displays securely inside this window block -->
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

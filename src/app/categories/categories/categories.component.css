@@ -1,0 +1,6 @@
+/* Center the login form */
+.category-container {
+    display: flex;   
+    height: 20vh;
+    justify-content: left; /* Center horizontally */
+}

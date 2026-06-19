@@ -1,0 +1,34 @@
+<app-layout></app-layout>
+<div class="login-container d-flex justify-content-center align-items-center">
+  <div >
+    <div class="card-body">
+      <h3 class="card-title text-center mb-4">Login to DailyExpense</h3>
+      <form [formGroup]="loginForm"  (ngSubmit)="login()">
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" formControlName="username" placeholder="Enter your username">
+          <div *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid" class="text-danger mt-1">
+            Username is required
+          </div>
+        </div>
+
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" formControlName="password"placeholder="Enter your password">
+          <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="text-danger mt-1">
+            Password is required
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

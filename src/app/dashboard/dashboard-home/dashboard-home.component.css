@@ -1,0 +1,22 @@
+/* Sidebar header for logo placement */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;             /* Adjust height for logo visibility */
+  background-color:  bg-dark /* Matches sidebar tone */
+  
+}
+
+/* Logo scaling and alignment */
+.sidebar-logo {
+  height: 170px;             /* Keeps logo crisp */
+  width: auto;              /* Preserves aspect ratio */
+  object-fit: contain;
+}
+
+.navbar-text {
+  color: bg-gradient;        /* White text for dark navbar */
+  font-weight: 500;   /* Slightly bold */
+  margin-right: 15px; /* Spacing from edge */
+}

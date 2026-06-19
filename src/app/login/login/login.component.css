@@ -1,0 +1,28 @@
+/* Center the login form */
+.login-container {
+    display: flex;   
+    height: 70vh;
+    justify-content: left; /* Center horizontally */
+}
+
+/* Card styling */
+.login-card {
+  width: 350px;
+  border-radius: 12px;
+  background-color: #f7f1f1;
+}
+
+/* Title */
+.login-card .card-title {
+  color: #080808;
+  font-weight: bold;
+}
+
+/* Button */
+.login-card .btn-primary {
+  background-color: #ff9800; /* orange accent */
+  border: none;
+}
+.login-card .btn-primary:hover {
+  background-color: #e68900;
+}

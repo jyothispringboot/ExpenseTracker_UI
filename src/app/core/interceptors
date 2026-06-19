@@ -1,0 +1,60 @@
+import { Injectable } from '@angular/core';
+import { HttpInterceptor, HttpRequest, HttpHandler, HttpSentEvent, HttpHeaderResponse, HttpProgressEvent, HttpResponse, HttpUserEvent, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
+import { tap } from 'rxjs/operators';
+
+
+const TOKEN_HEADER_KEY = 'Authorization';
+
+@Injectable()
+export class Interceptor implements HttpInterceptor {
+    
+    constructor( private router: Router) { }
+
+    intercept(req: HttpRequest<any>, next: HttpHandler):
+        Observable<HttpSentEvent | HttpHeaderResponse | HttpProgressEvent | HttpResponse<any> | HttpUserEvent<any>> {
+        // add authorization header with jwt token if available
+        alert(req);
+        let authReq = req;
+        
+        // send the newly created request
+       
+        return next.handle(authReq).pipe(
+            tap({
+                next:(event:any) => {
+                    if (event instanceof HttpResponse) {
+                        // http response status code for success
+                       
+                    }
+                },
+                error:  (error) => {
+                    //alert('eoor status:::'+ error.status);
+                    if (error.status === 0 || error.status === 400 || error.status === 401 || error.status === 403 || error.status === 500) {
+                        if (error.status === 0) {
+                            console.log('Connection failed to microservice00');
+                        }
+                        if (error.status === 401) {
+                            
+                            console.log('Connection failed to microservice401');
+                            if (error.error.errorMsg) {
+                           
+                        } else{
+                            console.log('Connection failed to microservice401 else');
+                        }
+                        }
+                        this.router.navigate(['/auth/login']);
+                    }
+                    if(error.status === 417){
+                        if (error.error.errorMsg) {
+                           console.log('Connection failed to microservice417');
+                        } 
+                        
+                        // this.router.navigate(['/auth/login']);
+                    }
+                }
+            })
+        );
+    }
+
+}
